@@ -4,3 +4,6 @@ cd /workspaces/Manga/manga
 
 Pour ouvrir la bdd
 cd /workspaces/Manga/manga/phpmyadmin puis /usr/bin/php8.3 -S 0.0.0.0:8080
+
+Pour le ssh avec alwaysdata
+ssh razanatera_manga@ssh-razanatera.alwaysdata.net

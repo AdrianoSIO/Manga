@@ -512,4 +512,3 @@
     </div>
 
 </x-app-layout>
-```
