@@ -1,6 +1,4 @@
-
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -37,11 +35,13 @@ class Projet extends Model
 
     public function categoriesChecklist(): HasMany
     {
-        return $this->hasMany(CategorieChecklist::class);
+        return $this->hasMany(CategorieChecklist::class, 'projet_id')
+            ->orderBy('ordre')
+            ->orderBy('id');
     }
 
     public function notes(): HasMany
     {
-        return $this->hasMany(NoteProjet::class);
+        return $this->hasMany(NoteProjet::class, 'projet_id');
     }
 }

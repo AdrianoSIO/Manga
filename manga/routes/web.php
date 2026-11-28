@@ -2,7 +2,7 @@
 <?php
 
 use App\Http\Controllers\AchatMangaController;
-use App\Http\Controllers\ChecklistController;
+use App\Http\Controllers\PreparationController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\MangaController;
 use App\Http\Controllers\ObjetController;
@@ -152,16 +152,70 @@ Route::middleware('auth')->group(function () {
     Route::post('/projets', [ProjetController::class, 'store'])
         ->name('projets.store');
 
+   
     /*
     |--------------------------------------------------------------------------
-    | Checklist des projets
+    | Préparation des possibilités
     |--------------------------------------------------------------------------
     */
 
     Route::get(
-        '/projets/{projet}/checklist',
-        [ChecklistController::class, 'index']
+        '/projets/{projet}/possibilites/{possibilite}/preparation',
+        [PreparationController::class, 'index']
     )->name('projets.checklist.index');
+
+    // Catégories de préparation
+    Route::post(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories',
+        [PreparationController::class, 'storeCategorie']
+    )->name('projets.checklist.categories.store');
+
+    Route::patch(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories/{categorie}',
+        [PreparationController::class, 'updateCategorie']
+    )->name('projets.checklist.categories.update');
+
+    Route::delete(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories/{categorie}',
+        [PreparationController::class, 'destroyCategorie']
+    )->name('projets.checklist.categories.destroy');
+
+    // Éléments de préparation
+    Route::post(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories/{categorie}/elements',
+        [PreparationController::class, 'storeElement']
+    )->name('projets.checklist.elements.store');
+
+    Route::patch(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories/{categorie}/elements/{element}',
+        [PreparationController::class, 'updateElement']
+    )->name('projets.checklist.elements.update');
+
+    Route::patch(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories/{categorie}/elements/{element}/toggle',
+        [PreparationController::class, 'toggleElement']
+    )->name('projets.checklist.elements.toggle');
+
+    Route::delete(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/categories/{categorie}/elements/{element}',
+        [PreparationController::class, 'destroyElement']
+    )->name('projets.checklist.elements.destroy');
+
+    // Notes de préparation
+    Route::post(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/notes',
+        [PreparationController::class, 'storeNote']
+    )->name('projets.checklist.notes.store');
+
+    Route::patch(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/notes/{note}',
+        [PreparationController::class, 'updateNote']
+    )->name('projets.checklist.notes.update');
+
+    Route::delete(
+        '/projets/{projet}/possibilites/{possibilite}/preparation/notes/{note}',
+        [PreparationController::class, 'destroyNote']
+    )->name('projets.checklist.notes.destroy');
 
     /*
     |--------------------------------------------------------------------------
