@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Models;
@@ -32,5 +33,15 @@ class Projet extends Model
     public function possibilites(): HasMany
     {
         return $this->hasMany(PossibiliteProjet::class);
+    }
+
+    public function categoriesChecklist(): HasMany
+    {
+        return $this->hasMany(CategorieChecklist::class);
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(NoteProjet::class);
     }
 }

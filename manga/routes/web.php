@@ -1,6 +1,8 @@
+
 <?php
 
 use App\Http\Controllers\AchatMangaController;
+use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\MangaController;
 use App\Http\Controllers\ObjetController;
@@ -150,6 +152,23 @@ Route::middleware('auth')->group(function () {
     Route::post('/projets', [ProjetController::class, 'store'])
         ->name('projets.store');
 
+    /*
+    |--------------------------------------------------------------------------
+    | Checklist des projets
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get(
+        '/projets/{projet}/checklist',
+        [ChecklistController::class, 'index']
+    )->name('projets.checklist.index');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Détail et modification des projets
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/projets/{projet}', [ProjetController::class, 'show'])
         ->name('projets.show');
 
@@ -196,7 +215,7 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Catégories de projet
+    | Catégories de projet (budget)
     |--------------------------------------------------------------------------
     */
 
@@ -212,7 +231,7 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Éléments de projet
+    | Éléments de projet (budget)
     |--------------------------------------------------------------------------
     */
 
